@@ -11,18 +11,25 @@ operated entirely from the command line.
 
 ## Build and run
 
+Prerequisites: a JDK 17 installation (or any JDK that Gradle can use to launch;
+the Kotlin compiler is not compatible with JDK 25, so JDK 17 is recommended).
+
 ```bash
 ./gradlew build
 ./gradlew run --args="--help"
 ```
 
-A clean clone on a laboratory machine must build successfully with the committed
-Gradle wrapper. Dependency versions are pinned in `build.gradle.kts`.
+The committed Gradle wrapper (8.10.2) is self-contained: `gradlew`,
+`gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar` and
+`gradle/wrapper/gradle-wrapper.properties`. A clean clone builds without a
+locally installed Gradle. Dependency versions are pinned in `build.gradle.kts`.
+The foojay resolver in `settings.gradle.kts` allows Gradle to provision a
+matching JDK 17 automatically when the host has none.
 
 ## Toolchain
 
 - Language: Kotlin 1.9.24, JVM toolchain 17
-- Build: Gradle (wrapper committed)
+- Build: Gradle 8.10.2 (wrapper committed)
 - Testing: JUnit 5; coverage report via `./gradlew jacocoTestReport`
 - Static analysis: detekt via `./gradlew detekt`
 
