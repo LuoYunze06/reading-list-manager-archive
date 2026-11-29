@@ -17,5 +17,6 @@ does not satisfy the requirement.
   `BRANCHING_MODEL.md`.
 - Toolchain state: Gradle/Kotlin build script and detekt/Jacoco configuration
   drafted; wrapper and first clean-clone verification pending.
-- Outstanding: GitHub write permission for the connector is unavailable, so the
-  remote repository has not been created yet. Local skeleton built first.
+- Repository created by the student at https://github.com/LuoYunze06/reading-list-manager.git.
+  Baseline pushed as the first commit. The connector remains read-only, so pushes are
+  performed through the local git client instead.
