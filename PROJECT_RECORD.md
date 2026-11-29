@@ -38,3 +38,18 @@ does not satisfy the requirement.
   downloaded from a mirror and verified against the official SHA-256 checksum
   (`31c55713e40233a8303827ceb42ca48a47267a0ad4bab9177123121e71524c26`).
 - Verification: `./gradlew clean build` succeeds on the local host.
+
+## Week 4 — domain model (Day 2)
+
+- Implemented the domain layer as immutable `Book` + `BookId`, `ReadingStatus`,
+  a sealed `ReadingListException` hierarchy, and a `ReadingList` aggregate.
+- Decision: tag normalisation (trim + lowercase) is owned by `Book.normalizeTags`
+  and applied by the index layer and statistics, so every index key is canonical.
+  Reason: a test exposed inconsistent keys when tags were passed unnormalised.
+- Decision: the two purpose-built data structures live in `BookIndexes`, separate
+  from the aggregate. Reason: detekt's `TooManyFunctions` rule flagged the aggregate
+  at 14 functions; extraction both clears the finding and makes the structures' purpose explicit.
+- Inverted index (tag to set of book ids) serves O(1) tag filtering; a rating-sorted
+  `TreeSet` serves ranked queries without per-query sorting.
+- Verification: `./gradlew clean build` passes with 8 tests, detekt reports zero
+  findings, and the Jacoco report is generated.
