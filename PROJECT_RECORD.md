@@ -75,3 +75,23 @@ does not satisfy the requirement.
   findings. End-to-end `./gradlew run` verified add, list, stats, status transitions
   and persistence across separate JVM invocations; invalid commands print a single
   error line.
+
+## Week 5 — tests, coverage and static analysis (Day 4)
+
+- Expanded the suite from 20 to 68 tests, adding boundary coverage for domain
+  validation (blank author, rating range, timestamp ordering, lifecycle guards),
+  `ReadingList` error paths (duplicate id/ISBN, unknown id, blank tag, empty stats),
+  parser failures (unknown command, duplicate/unexpected options, blank id,
+  invalid enums and ratings), executor branches (help, search, tag, rate, remove,
+  sorting, empty results) and persistence failures (malformed JSON, bad timestamp,
+  unknown fields, unwritable path).
+- Decision: add an explicit detekt config file (`config/detekt/detekt.yml`) with
+  `maxIssues: 0` while keeping `buildUponDefaultConfig = true`. Reason: the analysis
+  rules become auditable in the repository instead of relying on plugin defaults.
+  No suppressions are used; a long-line finding was fixed by wrapping the literal.
+- Decision: add a Jacoco coverage-verification task to `check` with a 75% line
+  threshold. Reason: coverage is a graded item, so a regression should fail the
+  build rather than pass silently.
+- Verification: `./gradlew clean build` passes — 68 tests, detekt zero findings,
+  JaCoCo line coverage 94.4% (instruction 90.9%, branch 88.6%, method 91.5%),
+  coverage verification task green.

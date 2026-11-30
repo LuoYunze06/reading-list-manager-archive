@@ -1,0 +1,5 @@
+# Explicit detekt configuration. Combined with buildUponDefaultConfig = true,
+# this loads the default rule set and keeps enforcement auditable.
+# Zero findings are required before submission; suppressions are not used.
+build:
+  maxIssues: 0

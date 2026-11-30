@@ -41,7 +41,26 @@ tasks.jacocoTestReport {
     }
 }
 
+// Fail the build if line coverage regresses below the agreed threshold.
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.jacocoTestReport)
+    violationRules {
+        rule {
+            limit {
+                minimum = 0.75.toBigDecimal()
+                counter = "LINE"
+                value = "COVEREDRATIO"
+            }
+        }
+    }
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
+}
+
 detekt {
     buildUponDefaultConfig = true
     allRules = false
+    config.setFrom(files("config/detekt/detekt.yml"))
 }
