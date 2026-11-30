@@ -91,3 +91,7 @@ class InvalidStateChange(
 ) : ReadingListException(reason ?: "cannot change status from $from to $to")
 
 class DuplicateBook(val isbn: String) : ReadingListException("book with ISBN $isbn already exists")
+
+/** Storage failure. Kept in the domain so the CLI handles every error uniformly. */
+class PersistenceError(val path: String, cause: Throwable) :
+    ReadingListException("cannot read or write data at $path: ${cause.message}")

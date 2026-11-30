@@ -2,11 +2,16 @@ plugins {
     kotlin("jvm") version "1.9.24"
     kotlin("plugin.serialization") version "1.9.24"
     jacoco
+    application
     id("io.gitlab.arturbosch.detekt") version "1.23.6"
 }
 
 group = "edu.njuist.sdtools"
 version = "0.1.0"
+
+application {
+    mainClass.set("edu.njuist.sdtools.readinglist.MainKt")
+}
 
 repositories {
     mavenCentral()

@@ -19,6 +19,19 @@ the Kotlin compiler is not compatible with JDK 25, so JDK 17 is recommended).
 ./gradlew run --args="--help"
 ```
 
+## Commands
+
+```text
+add <title> --author <author> [--isbn <isbn>] [--tags t1,t2]
+list [--status UNREAD|READING|READ] [--tag <tag>] [--sort title|added|rating]
+start <id> | finish <id> [--rating 1-5] | rate <id> --rating 1-5
+tag <id> [--add t1,t2] [--remove t1,t2]
+search <keyword> | stats | remove <id> | help
+```
+
+Data is stored at `~/.readinglist/books.json` by default. Set the
+`READING_LIST_DATA` environment variable to use a different path.
+
 The committed Gradle wrapper (8.10.2) is self-contained: `gradlew`,
 `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar` and
 `gradle/wrapper/gradle-wrapper.properties`. A clean clone builds without a

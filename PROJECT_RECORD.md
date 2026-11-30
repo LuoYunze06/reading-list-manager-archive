@@ -53,3 +53,25 @@ does not satisfy the requirement.
   `TreeSet` serves ranked queries without per-query sorting.
 - Verification: `./gradlew clean build` passes with 8 tests, detekt reports zero
   findings, and the Jacoco report is generated.
+
+## Week 4 — CLI and persistence (Day 3)
+
+- Implemented `CommandParser` (hand-written grammar, no external CLI library),
+  `CommandExecutor`, `Command` model, and `Main` entry point. Commands: add, list,
+  start, finish, rate, tag, search, stats, remove, help.
+- Persistence: `BookRepository` interface plus `JsonFileRepository` using
+  kotlinx.serialization through a `BookRecord` DTO.
+- Decision: keep serialisation in a DTO instead of annotating the domain `Book`.
+  Reason: the domain layer stays independent of the serialisation framework;
+  timestamps are stored as ISO-8601 strings and status as the enum name.
+- Decision: atomic writes via a sibling `.tmp` file followed by `ATOMIC_MOVE`.
+  Reason: a crash mid-write must not truncate the data file.
+- Decision: all expected failures are domain `ReadingListException` subclasses and
+  are rendered by `Main` as one message with a non-zero exit code; no stack trace
+  leaks to the user.
+- detekt findings were cleared by refactoring (extracting rendering/parsing helpers,
+  narrowing caught exception types, named constants), not by suppression.
+- Verification: `./gradlew clean build` passes with 20 tests and zero detekt
+  findings. End-to-end `./gradlew run` verified add, list, stats, status transitions
+  and persistence across separate JVM invocations; invalid commands print a single
+  error line.
