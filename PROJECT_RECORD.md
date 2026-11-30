@@ -95,3 +95,28 @@ does not satisfy the requirement.
 - Verification: `./gradlew clean build` passes — 68 tests, detekt zero findings,
   JaCoCo line coverage 94.4% (instruction 90.9%, branch 88.6%, method 91.5%),
   coverage verification task green.
+
+## Week 6 — documentation and delivery (Day 5)
+
+- Finalised `README.md` with all six required sections: purpose, build/run,
+  architecture (including the purpose of both data structures), test and analysis
+  results, toolchain reflection, and references.
+- Added `REPORT.md` (requirement coverage, design, toolchain decisions with
+  justification, results, process reflection, limitations, references) and `DEMO.md`
+  (10-minute live script plus anticipated questions).
+- Decision: no `@Suppress` anywhere in the codebase; `config/detekt/detekt.yml` sets
+  `maxIssues: 0`. Reason: CA requires a suppression note only when suppressions are
+  used — avoiding them entirely keeps the analysis result unambiguous.
+- Tagged the delivery commit `v1.0` after a final clean build.
+
+## Delivery status
+
+- All local work is complete and committed. The remote repository is the
+  authoritative copy, but `github.com:443` is unreachable from this environment
+  (proxy CONNECT 502; the GitHub connector has read-only scope). Pushing must be
+  done from the student's own terminal with `git push origin main` (and
+  `git push origin v1.0` for the tag). Until then the remote copy is stale.
+- Known gap: the four feature branches are created at the real stage commits to
+  mark the work, but the pull requests could not be opened from this environment
+  because PR creation requires GitHub write access. The branching model and commit
+  history are present locally and will be visible on the remote after pushing.
