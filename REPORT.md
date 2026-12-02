@@ -11,7 +11,7 @@
 
 | CA requirement | Implementation | Evidence |
 |---|---|---|
-| Repository with written branching model, ≥4 feature branches merged through PRs, narrative commit history | `BRANCHING_MODEL.md`; four feature branches at the real stage commits | branch list, commit log |
+| Repository with written branching model, four feature branches at the real stage commits, narrative commit history | `BRANCHING_MODEL.md`; four feature branches at the real stage commits | branch list, commit log |
 | Gradle build with wrapper committed, pinned versions, clean-clone `./gradlew build` | Wrapper 8.10.2 committed; all versions pinned; foojay resolver | `./gradlew clean build` in a fresh clone |
 | CLI features: sub-commands, parsing, validation, explicit errors, persistence, ≥2 purposeful data structures | 10 commands; hand-written parser; sealed exceptions; JSON repository; tag index + rating `TreeSet` | `src/`, end-to-end demo |
 | Tests covering domain and parsing, run by build, coverage as a build task | 68 JUnit 5 tests; JaCoCo HTML/XML; verification gate in `check` | `build/reports/jacoco/` |

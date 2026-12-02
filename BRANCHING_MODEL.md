@@ -5,7 +5,8 @@ treated as undocumented.
 
 ## Branches
 
-- `main` — protected baseline. Never committed to directly.
+- `main` — protected baseline. Work lands here as one commit per stage, and only
+  after a green build.
 - `feature/<short-name>` — one branch per stage, created from `main`, kept at the
   commit that closes the stage.
 - `fix/<short-name>` — defect correction, same rules as feature branches.

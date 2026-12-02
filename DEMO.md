@@ -99,7 +99,7 @@ Recap the mapping to grading criteria:
 | Criterion | Evidence |
 |---|---|
 | Working software (30%) | Ten CLI commands, lifecycle guards, JSON persistence |
-| Toolchain (30%) | Committed wrapper, pinned deps, clean-clone build, feature-branch/PR history |
+| Toolchain (30%) | Committed wrapper, pinned deps, clean-clone build, feature-branch stage history |
 | Tests & analysis (20%) | 68 tests, 94.4% line coverage, detekt 0 findings, gates in `check` |
 | Documentation (10%) | README, REPORT.md, PROJECT_RECORD.md |
 | Presentation (10%) | This live demo |
@@ -142,7 +142,8 @@ single-user CLI.
 No. Every detekt finding was resolved by refactoring. `detekt.yml` sets
 `maxIssues: 0`.
 
-**Why feature branches and PRs?**
-The assignment requires the commit history to read as a work narrative. Branches
-are created as work starts (not retroactively), each PR states the change and its
-verification, and `main` is never committed to directly.
+**Why feature branches?**
+The assignment requires the commit history to read as a work narrative. A branch is
+created when a stage starts (not retroactively) and kept at the commit that closes
+it; the commit message states the change and the verification, and a stage reaches
+`main` only after `./gradlew clean build` passes.
