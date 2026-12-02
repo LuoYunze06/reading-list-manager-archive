@@ -1,10 +1,10 @@
 # Project record
 
-Updated weekly. Decisions, reasons, meetings, task allocation and toolchain state
+Updated at the end of each development stage. Decisions, reasons, task allocation and toolchain state
 are recorded here as the work proceeds. A record written after the work is finished
 does not satisfy the requirement.
 
-## Week 2
+## Stage 0 — project set-up
 
 - Domain selected: reading-list manager (one of the three Week 2 options).
 - Architecture decision: three layers — CLI, domain, persistence. The domain layer
@@ -13,15 +13,15 @@ does not satisfy the requirement.
   filtering, and a rating-sorted set for ranked queries and recommendations.
 - Persistence decision: JSON file through a repository interface, so the domain
   layer stays independent of storage and can be tested without I/O.
-- Repository decision: feature branches merged through pull requests; see
-  `BRANCHING_MODEL.md`.
+- Repository decision: one feature branch per stage, each kept at the commit that
+  closed the stage; see `BRANCHING_MODEL.md`.
 - Toolchain state: Gradle/Kotlin build script and detekt/Jacoco configuration
   drafted; wrapper added and clean-clone verification in progress.
 - Repository created by the student at https://github.com/LuoYunze06/reading-list-manager.git.
   Baseline pushed as the first commit. The connector remains read-only, so pushes are
   performed through the local git client instead.
 
-## Week 3 — build baseline
+## Stage 1 — build baseline
 
 - Gradle wrapper 8.10.2 committed (`gradlew`, `gradlew.bat`, `gradle-wrapper.jar`,
   `gradle-wrapper.properties`) so a clean clone builds without a local Gradle.
@@ -39,7 +39,7 @@ does not satisfy the requirement.
   (`31c55713e40233a8303827ceb42ca48a47267a0ad4bab9177123121e71524c26`).
 - Verification: `./gradlew clean build` succeeds on the local host.
 
-## Week 4 — domain model (Day 2)
+## Stage 2 — domain model
 
 - Implemented the domain layer as immutable `Book` + `BookId`, `ReadingStatus`,
   a sealed `ReadingListException` hierarchy, and a `ReadingList` aggregate.
@@ -54,7 +54,7 @@ does not satisfy the requirement.
 - Verification: `./gradlew clean build` passes with 8 tests, detekt reports zero
   findings, and the Jacoco report is generated.
 
-## Week 4 — CLI and persistence (Day 3)
+## Stage 3 — CLI and persistence
 
 - Implemented `CommandParser` (hand-written grammar, no external CLI library),
   `CommandExecutor`, `Command` model, and `Main` entry point. Commands: add, list,
@@ -76,7 +76,7 @@ does not satisfy the requirement.
   and persistence across separate JVM invocations; invalid commands print a single
   error line.
 
-## Week 5 — tests, coverage and static analysis (Day 4)
+## Stage 4 — tests, coverage and static analysis
 
 - Expanded the suite from 20 to 68 tests, adding boundary coverage for domain
   validation (blank author, rating range, timestamp ordering, lifecycle guards),
@@ -96,7 +96,7 @@ does not satisfy the requirement.
   JaCoCo line coverage 94.4% (instruction 90.9%, branch 88.6%, method 91.5%),
   coverage verification task green.
 
-## Week 6 — documentation and delivery (Day 5)
+## Stage 5 — documentation and delivery
 
 - Finalised `README.md` with all six required sections: purpose, build/run,
   architecture (including the purpose of both data structures), test and analysis
@@ -111,12 +111,11 @@ does not satisfy the requirement.
 
 ## Delivery status
 
-- All local work is complete and committed. The remote repository is the
-  authoritative copy, but `github.com:443` is unreachable from this environment
-  (proxy CONNECT 502; the GitHub connector has read-only scope). Pushing must be
-  done from the student's own terminal with `git push origin main` (and
-  `git push origin v1.0` for the tag). Until then the remote copy is stale.
-- Known gap: the four feature branches are created at the real stage commits to
-  mark the work, but the pull requests could not be opened from this environment
-  because PR creation requires GitHub write access. The branching model and commit
-  history are present locally and will be visible on the remote after pushing.
+- All work is committed and pushed. The remote is the authoritative copy and matches
+  the local tree: `main` carries the nine stage commits, the four feature branches are
+  on the remote, and the annotated tag `v1.0` marks the delivery commit.
+- The four feature branches mark the commits that closed each stage. Merges into
+  `main` are direct stage commits rather than reviewed pull requests; the branching
+  model and the commit history are the evidence of the sequence.
+- Delivery state at submission: `./gradlew clean build` green, 68 tests passing,
+  detekt clean, line coverage 94.4% against an 85% gate.

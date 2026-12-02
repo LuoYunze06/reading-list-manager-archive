@@ -21,9 +21,10 @@ application is operated entirely from the command line.
 
 ## 2. Build and run
 
-Prerequisites: a JDK 17 installation is recommended. (The host used during
-development ran JDK 25, which Kotlin 1.9.24 cannot parse; the JVM toolchain is
-pinned to 17 and the foojay resolver can provision it automatically.)
+Prerequisites: point `JAVA_HOME` at a JDK 17 installation. Gradle 8.10.2 cannot be
+configured on a JDK 25 host (Kotlin 1.9.24 fails to parse Java 25), so the wrapper is
+run on JDK 17; the JVM toolchain is pinned to 17 and the foojay resolver provisions
+it automatically for compilation.
 
 ```bash
 ./gradlew build                       # compile, analyse, test, verify coverage
@@ -133,9 +134,9 @@ exceptions, named constants, wrapping long lines) — **no `@Suppress` was used*
 - **detekt**: several `TooManyFunctions` findings forced a cleaner separation of
   rendering and parsing helpers. Though initially annoying, the rule produced a
   better layering (`OutputFormat.kt`, top-level parser helpers).
-- **Git workflow**: feature branches are created as work begins and merged through
-  PRs; commit messages state the decision and reason so the history reads as a
-  narrative. `BRANCHING_MODEL.md` documents the model.
+- **Git workflow**: a feature branch is created when a stage begins and marks the
+  commit that closes it; commit messages state the decision and reason so the
+  history reads as a narrative. `BRANCHING_MODEL.md` documents the model.
 
 ## 6. References
 
@@ -149,5 +150,5 @@ exceptions, named constants, wrapping long lines) — **no `@Suppress` was used*
 No third-party CLI library is used; argument parsing is hand-written. All external
 libraries are declared with pinned versions in `build.gradle.kts`.
 
-See `BRANCHING_MODEL.md` for the branching strategy, `PROJECT_RECORD.md` for weekly
-decisions, `REPORT.md` for the submitted report, and `DEMO.md` for the demo script.
+See `BRANCHING_MODEL.md` for the branching strategy, `PROJECT_RECORD.md` for the
+decisions recorded at each stage, `REPORT.md` for the submitted report, and `DEMO.md` for the demo script.

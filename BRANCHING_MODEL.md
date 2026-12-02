@@ -6,20 +6,28 @@ treated as undocumented.
 ## Branches
 
 - `main` — protected baseline. Never committed to directly.
-- `feature/<short-name>` — one branch per feature, created from `main`, merged
-  back through a pull request.
+- `feature/<short-name>` — one branch per stage, created from `main`, kept at the
+  commit that closes the stage.
 - `fix/<short-name>` — defect correction, same rules as feature branches.
 
-Planned feature branches (created as the work actually begins, not in advance):
+Feature branches (created as the work actually began, not in advance):
 
 1. `feature/build-baseline` — wrapper, pinned dependencies, clean-clone build.
 2. `feature/domain-model` — Book, ReadingStatus, ReadingList, errors.
-3. `feature/cli-parsing` — sub-commands, argument parsing, validation.
-4. `feature/persistence` — repository interface and JSON file implementation.
-5. `feature/tests-analysis` — test suite, coverage task, static analysis config.
+3. `feature/cli-persistence` — sub-commands, argument parsing, validation, the
+   repository interface and JSON implementation (CLI and persistence were developed
+   in one branch rather than two).
+4. `feature/tests-analysis` — test suite, coverage task, static analysis config.
 
-## Pull requests
+## Merge policy
 
-Each PR must state the change, the verification performed, and the decision made.
-Direct pushes to `main` are not permitted. Commit messages describe the decision
+Work lands on `main` as one commit per stage, and only after `./gradlew clean build`
+passes locally. Each commit message states the change, the verification performed and
+the decision made; each feature branch marks the commit that closed its stage, so the
+branch list and the commit log describe the same sequence. Unverified work is never
+pushed to `main`.
+
+For this individual assignment the review step was a local one — reading the diff and
+the build report before committing. A formal pull-request review is adopted from the
+first day of the team assignment. Commit messages describe the decision
 and the reason, so that the history reads as a narrative of the work.

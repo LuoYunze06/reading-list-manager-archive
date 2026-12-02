@@ -92,14 +92,14 @@ three are recorded in `PROJECT_RECORD.md`.
 
 ## 5. Process and toolchain reflection
 
-Work proceeded in five daily stages: build baseline → domain model → CLI and
+Work proceeded in five development stages: build baseline → domain model → CLI and
 persistence → tests and analysis → documentation and delivery. Each stage ended with
 a green build and a commit whose message states the decision and its reason, so the
 history reads as a narrative. `BRANCHING_MODEL.md` defines `main` as the protected
 baseline and `feature/*` branches as the unit of work; the four feature branches
 mark the four development stages, created at the real stage commits rather than
-retroactively invented. `PROJECT_RECORD.md` was updated weekly with decisions,
-reasons and the state of each toolchain piece.
+retroactively invented. `PROJECT_RECORD.md` was updated at the end of each stage with decisions, reasons and
+the state of each toolchain piece.
 
 The toolchain changed the working method in three ways. First, the wrapper and
 coverage gate made "it builds" an objective, repeatable claim instead of an
@@ -114,10 +114,10 @@ resolved by documented, reproducible steps rather than local workarounds.
 
 - Concurrent multi-process writes are out of scope; the CLI is single-user. The
   atomic write prevents truncation on crash but does not implement file locking.
-- Four feature branches exist at the real stage commits; pull requests could not be
-  opened from this environment because the GitHub connector has read-only scope and
-  direct `github.com` access was blocked. The commit and branch evidence is local
-  and will appear on the remote once pushed from the student's terminal.
+- Four feature branches exist on the remote at the real stage commits, but the work
+  reached `main` as direct stage commits rather than reviewed pull requests, so the
+  branch history records stages rather than review. A pull-request review is adopted
+  from the first day of the team assignment.
 - `demo-books.json` is a temporary runtime artefact and is not part of the delivery.
 
 ## 7. References
