@@ -58,7 +58,7 @@ hand-written parser is total (invalid input raises `ValidationError` before reac
 the domain), fully testable, and adds no dependency to pin.
 
 **JUnit 5 + JaCoCo.** Tests were written alongside each layer. `check` depends on
-`jacocoTestCoverageVerification` with a 75% line floor, so a coverage regression
+`jacocoTestCoverageVerification` with an 85% line floor, so a coverage regression
 fails the build rather than passing silently.
 
 **detekt with `maxIssues: 0`.** Findings were resolved by refactoring — extracting

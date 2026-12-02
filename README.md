@@ -115,7 +115,7 @@ Measured coverage after Day 4:
 | Branch | 88.6% |
 | Method | 91.5% |
 
-`check` depends on `jacocoTestCoverageVerification` with a 75% line-coverage floor,
+`check` depends on `jacocoTestCoverageVerification` with an 85% line-coverage floor,
 so a regression fails the build. detekt is configured in `config/detekt/detekt.yml`
 with `maxIssues: 0` over the default rule set. All findings encountered during
 development were resolved by refactoring (extracting helpers, narrowing caught

@@ -89,7 +89,7 @@ does not satisfy the requirement.
   `maxIssues: 0` while keeping `buildUponDefaultConfig = true`. Reason: the analysis
   rules become auditable in the repository instead of relying on plugin defaults.
   No suppressions are used; a long-line finding was fixed by wrapping the literal.
-- Decision: add a Jacoco coverage-verification task to `check` with a 75% line
+- Decision: add a Jacoco coverage-verification task to `check` with an 85% line
   threshold. Reason: coverage is a graded item, so a regression should fail the
   build rather than pass silently.
 - Verification: `./gradlew clean build` passes — 68 tests, detekt zero findings,

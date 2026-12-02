@@ -25,7 +25,7 @@ Points to make while it runs:
 1. The wrapper (8.10.2) is committed — no local Gradle install is required.
 2. `detekt` runs before compilation and must report **zero findings**.
 3. `test` runs **68 JUnit 5 tests**.
-4. `jacocoTestCoverageVerification` enforces a 75% line floor; current line coverage
+4. `jacocoTestCoverageVerification` enforces an 85% line floor; current line coverage
    is **94.4%**. If any gate fails, `build` fails.
 
 Open the reports if time permits:
